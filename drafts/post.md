@@ -104,8 +104,13 @@ Instrumenting a real multi-process agent on `sentry-sdk==3.1.0` exposed three no
    with sentry_sdk.isolation_scope():
        sentry_sdk.get_isolation_scope().set_new_propagation_context()
        with sentry_sdk.start_span(
-           op=OP.GEN_AI_INVOKE_AGENT,
            name=f"invoke_agent blameshift-{version}",
+           attributes={
+               "sentry.op": OP.GEN_AI_INVOKE_AGENT,
+               SPANDATA.GEN_AI_OPERATION_NAME: "invoke_agent",
+               SPANDATA.GEN_AI_AGENT_NAME: f"blameshift-{version}",
+               SPANDATA.GEN_AI_CONVERSATION_ID: conversation_id,
+           },
            parent_span=None,
        ) as root_span:
            ...
