@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blameshift"
+version = "0.3.0"
+description = "Autonomous git-bisect MCP agent instrumented end-to-end with Sentry Agent Tracing (sentry-sdk 3.1.0)"
+requires-python = ">=3.11"
+dependencies = [
+  "sentry-sdk>=3.1.0",
+  "mcp>=2.4.0",
+  "starlette>=0.40.0",
+  "uvicorn>=0.30.0",
+  "openai>=1.50.0",
+  "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "matplotlib>=3.9.0",
+  "pillow>=10.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

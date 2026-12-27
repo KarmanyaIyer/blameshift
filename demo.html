@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BlameShift · 1080p Walkthrough Demo</title>
+<style>
+  :root { --bg:#0d1018; --panel:#161b29; --border:#262e45; --text:#edf1fa; --muted:#93a0be; --purple:#8b5cf6; --green:#22c55e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:1120px; margin:0 auto; padding:28px 20px 48px; }
+  .top { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-bottom:20px; }
+  h1 { margin:0; font-size:22px; }
+  .sub { color:var(--muted); font-size:13px; margin-top:4px; }
+  .links { display:flex; gap:10px; flex-wrap:wrap; }
+  a.btn { display:inline-block; padding:9px 14px; border-radius:7px; text-decoration:none; font-size:13px; font-weight:600; border:1px solid var(--border); background:var(--panel); color:var(--text); }
+  a.btn.primary { background:var(--purple); border-color:var(--purple); color:#fff; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  video { width:100%; border-radius:8px; background:#000; display:block; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:18px; }
+  .link-card { background:#111521; border:1px solid var(--border); border-radius:8px; padding:12px 14px; text-decoration:none; color:var(--text); display:block; }
+  .link-card:hover { border-color:var(--purple); }
+  .link-card .t { font-weight:600; font-size:13px; }
+  .link-card .d { color:var(--muted); font-size:12px; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>BlameShift · 1080p Forensic Trace Demo</h1>
+      <div class="sub">Two-process Python + FastMCP git-bisect agent · Sentry Agent Tracing (<code>sentry-sdk==3.1.0</code>) · 72 symmetric MLX runs · <code>$0.00</code> spend</div>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="./index.html">Open Interactive 72-Run Replay →</a>
+      <a class="btn" href="https://github.com/KarmanyaIyer/blameshift">GitHub Repo</a>
+    </div>
+  </div>
+  <div class="card">
+    <video controls playsinline preload="metadata" poster="./assets/cover.png">
+      <source src="./assets/blameshift_demo.mp4" type="video/mp4" />
+      Your browser does not support HTML5 video. Download <a href="./assets/blameshift_demo.mp4">blameshift_demo.mp4</a>.
+    </video>
+  </div>
+  <div class="grid">
+    <a class="link-card" href="./index.html?model=qwen3.5-4b&amp;repo=10-cron-step-bounds&amp;mode=v1">
+      <div class="t">v1 Green-Washed Death Spiral</div>
+      <div class="d">11 consecutive INVALID_REF spans marked status="ok" by stock sentry-sdk 3.1.0</div>
+    </a>
+    <a class="link-card" href="./index.html?model=qwen3.5-4b&amp;repo=09-hmac-const-prefix&amp;mode=v1">
+      <div class="t">v1 Zero-Test Decoy Trap</div>
+      <div class="d">24,013 tokens, 0 pytest runs, submits wrong decoy commit 6b522996</div>
+    </a>
+    <a class="link-card" href="./index.html?model=qwen3.5-4b&amp;repo=10-cron-step-bounds&amp;mode=v2">
+      <div class="t">v2 Guard Tax Linear Crawl</div>
+      <div class="d">29,708 tokens, red PROOF_REQUIRED span, exhausts budget walking linearly</div>
+    </a>
+    <a class="link-card" href="./index.html?model=lfm3-1.7b&amp;repo=09-hmac-const-prefix&amp;mode=v3">
+      <div class="t">v3 Red Error Recovery → PROVEN_OK</div>
+      <div class="d">1.7B model hits red PROOF_REQUIRED at step 3, self-corrects, proves cee6f09d</div>
+    </a>
+  </div>
+</div>
+</body>
+</html>

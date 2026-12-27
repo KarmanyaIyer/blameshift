@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+runs/workspaces/
+*.log
+.DS_Store
+
+runs/*/workspaces/
+*.egg-info/
+runs/*/*.log
